@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Placemark>
+	<name>Bridge2</name>
+	<visibility>0</visibility>
+	<open>1</open>
+	<LookAt>
+		<longitude>-123.1386654482462</longitude>
+		<latitude>49.31535897554458</latitude>
+		<altitude>0</altitude>
+		<heading>-58.32004909133278</heading>
+		<tilt>0</tilt>
+		<range>1100.000000051211</range>
+		<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+	</LookAt>
+	<styleUrl>Bridge2.kml#m_ylw-pushpin</styleUrl>
+	<Point>
+		<gx:drawOrder>1</gx:drawOrder>
+		<coordinates>-123.1386654482462,49.31535897554458,0</coordinates>
+	</Point>
+</Placemark>
+</kml>

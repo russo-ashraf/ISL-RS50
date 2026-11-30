@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use ISL-RS50, please cite the following paper."
+title: ISL-RS50
+type: dataset
+version: 1.0.0
+authors:
+  - family-names: Ashraf
+    given-names: Russo
+  - family-names: Jo
+    given-names: Kang-Hyun
+preferred-citation:
+  type: article
+  title: Frequency and Texture Aware Multi-Domain Feature Fusion for Remote Sensing Scene Classification
+  authors:
+    - family-names: Ashraf
+      given-names: Russo
+    - family-names: Jo
+      given-names: Kang-Hyun
+  journal: IEEE Access
+  volume: 13
+  start: 16380
+  end: 16393
+  year: 2025
+  doi: 10.1109/ACCESS.2024.3522899

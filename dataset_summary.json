@@ -1,0 +1,132 @@
+{
+  "comparison_statistics": {
+    "class_kml_range_minus_reported_m": {
+      "compared": 2000,
+      "minimum": -2.381057129241526e-09,
+      "maximum": 0.9999999999866986
+    },
+    "individual_kml_range_minus_reported_m": {
+      "compared": 2000,
+      "minimum": -2.381057129241526e-09,
+      "maximum": 0.9999999999866986
+    },
+    "workbook__class_kml_point_max_deg": {
+      "compared": 2000,
+      "minimum": 0.0,
+      "maximum": 5.097850142021798e-07
+    },
+    "workbook__class_kml_lookat_max_deg": {
+      "compared": 2000,
+      "minimum": 0.0,
+      "maximum": 5.097850142021798e-07
+    },
+    "workbook__individual_kml_point_max_deg": {
+      "compared": 2000,
+      "minimum": 0.0,
+      "maximum": 5.097850142021798e-07
+    },
+    "workbook__individual_kml_lookat_max_deg": {
+      "compared": 2000,
+      "minimum": 0.0,
+      "maximum": 5.097850142021798e-07
+    },
+    "class_kml_point__class_kml_lookat_max_deg": {
+      "compared": 2000,
+      "minimum": 0.0,
+      "maximum": 3.423052987727715e-07
+    },
+    "class_kml_point__individual_kml_point_max_deg": {
+      "compared": 2000,
+      "minimum": 0.0,
+      "maximum": 7.105427357601002e-15
+    },
+    "class_kml_point__individual_kml_lookat_max_deg": {
+      "compared": 2000,
+      "minimum": 0.0,
+      "maximum": 3.423052987727715e-07
+    },
+    "class_kml_lookat__individual_kml_point_max_deg": {
+      "compared": 2000,
+      "minimum": 0.0,
+      "maximum": 3.423052987727715e-07
+    },
+    "class_kml_lookat__individual_kml_lookat_max_deg": {
+      "compared": 2000,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "individual_kml_point__individual_kml_lookat_max_deg": {
+      "compared": 2000,
+      "minimum": 0.0,
+      "maximum": 3.423052987727715e-07
+    },
+    "workbook__class_kml_heading_deg": {
+      "compared": 2000,
+      "minimum": 0.0,
+      "maximum": 0.42759808577849867
+    },
+    "workbook__individual_kml_heading_deg": {
+      "compared": 2000,
+      "minimum": 0.0,
+      "maximum": 0.42759808577849867
+    },
+    "class_kml__individual_kml_heading_deg": {
+      "compared": 2000,
+      "minimum": 0.0,
+      "maximum": 0.0
+    }
+  },
+  "dataset": "ISL-RS50",
+  "version": "1.0.0",
+  "expected": {
+    "classes": 50,
+    "images_per_class": 40,
+    "images": 2000,
+    "width_px": 3840,
+    "height_px": 2160
+  },
+  "actual": {
+    "classes": 50,
+    "images": 2000,
+    "metadata_records": 2000,
+    "source_workbooks": 50,
+    "workbook_records": 2000,
+    "source_class_kml": 50,
+    "source_class_placemarks": 2000,
+    "source_individual_kml": 2000,
+    "source_individual_placemarks": 2000,
+    "released_workbooks": 49,
+    "released_class_kml": 49,
+    "released_individual_kml": 1959,
+    "companion_copies": 4,
+    "rows_with_location_metadata": 1959,
+    "source_country_labels": 72,
+    "released_country_labels": 72,
+    "image_bytes": 5369925780,
+    "source_inventory_bytes": 5374882121,
+    "released_original_bytes": 5374765023,
+    "dimension_distribution": {
+      "3840x2160": 2000
+    }
+  },
+  "validation_status": "passed",
+  "technical_errors": 0,
+  "technical_error_counts": {},
+  "warning_counts": {
+    "missing_kml_fragment": 2,
+    "class_kml_range_differs": 633,
+    "individual_kml_range_differs": 633,
+    "workbook__class_kml_heading_difference": 1,
+    "workbook__individual_kml_heading_difference": 1
+  },
+  "withheld_classes": [
+    "Nuclear_Power_Plant"
+  ],
+  "rows_with_location_withheld": 41,
+  "reviewed_public_facility_names": 5,
+  "publication_status": "pending",
+  "publication_items": [
+    "confirm imagery redistribution and required credits",
+    "download URL and access check"
+  ]
+}

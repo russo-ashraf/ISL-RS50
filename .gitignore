@@ -1,0 +1,11 @@
+*.zip
+*.zip.sha256
+/classes/*/images/
+/dist/
+/qa/
+/ISL_RS50_release_build*/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+~$*
