@@ -139,7 +139,7 @@ python -B scripts/release.py validate --source SOURCE --output BUILD
 
 ## Dataset Download
 
-Download the ISL-RS50 dataset ZIP from Google Drive and extract it. The archive contains all 2,000 original images and the released metadata. Image paths in the metadata are relative to the extracted dataset folder. Use the SHA-256 below to verify the download.
+Download the ISL-RS50 dataset ZIP from [Google Drive](https://drive.google.com/file/d/1E9YxqmEM01E6aq41PsODnRx9yvdJkkCb/view?usp=sharing) and extract it. The archive contains all 2,000 original images and the released metadata. Image paths in the metadata are relative to the extracted dataset folder. Use the SHA-256 below to verify the download.
 
 | Version | Full archive | Exact bytes | SHA-256 |
 |---|---|---:|---|
