@@ -70,7 +70,7 @@ with Image.open(root / sample["image_path"]) as image:
     print(sample["class_name"], image.size)
 ```
 
-For image-only scene classification, use image pixels as inputs and the class ID as the target. Filenames, directories and location fields can reveal labels. No official train/validation/test split accompanies this release. Group repeated sites and overlapping scenes before choosing a future split.
+For image-only scene classification, use image pixels as inputs and the class ID as the target. Filenames, directories and location fields can reveal labels. No official train/validation/test split accompanies this release.
 
 ## Rebuild from originals
 

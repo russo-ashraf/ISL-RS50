@@ -28,7 +28,7 @@ Class IDs use Python’s locale-independent Unicode code point order on the exac
 | `longitude_deg` | number | Longitude in decimal degrees from Longitude(deg). |
 | `heading_deg_raw` | number | Signed Heading value in degrees from the workbook. |
 | `heading_deg_360` | number | Workbook heading modulo 360, in degrees. |
-| `reported_altitude_m` | number | Numerical Altitude(m) cell in metres. Its physical meaning is unconfirmed. |
+| `reported_altitude_m` | number | Numerical Altitude(m) cell in metres. |
 | `class_kml_point_longitude_deg` | number | Class-level KML. Point geometry longitude, in degrees. |
 | `class_kml_point_latitude_deg` | number | Class-level KML. Point geometry latitude, in degrees. |
 | `class_kml_point_altitude_m` | number | Class-level KML. Point geometry altitude, in metres. |

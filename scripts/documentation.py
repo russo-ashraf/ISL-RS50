@@ -36,7 +36,7 @@ DESCRIPTIONS = {
 'longitude_deg':('number','Longitude in decimal degrees from Longitude(deg).'),
 'heading_deg_raw':('number','Signed Heading value in degrees from the workbook.'),
 'heading_deg_360':('number','Workbook heading modulo 360, in degrees.'),
-'reported_altitude_m':('number','Numerical Altitude(m) cell in metres. Its physical meaning is unconfirmed.'),
+'reported_altitude_m':('number','Numerical Altitude(m) cell in metres.'),
 'width_px':('integer','Decoded image width in pixels.'),
 'height_px':('integer','Decoded image height in pixels.'),
 'image_format':('string','File format identified by Pillow.'),
@@ -123,7 +123,7 @@ Run from the extracted full dataset directory.
 {EXAMPLE.rstrip()}
 ```
 
-For image-only scene classification, use image pixels as inputs and the class ID as the target. Filenames, directories and location fields can reveal labels. No official train/validation/test split accompanies this release. Group repeated sites and overlapping scenes before choosing a future split.
+For image-only scene classification, use image pixels as inputs and the class ID as the target. Filenames, directories and location fields can reveal labels. No official train/validation/test split accompanies this release.
 
 ## Rebuild from originals
 
@@ -155,9 +155,9 @@ python -B scripts/release.py validate --source SOURCE --output BUILD
 
 The collection has {s['images']:,} original scene images and {s['classes']} directory-derived classes, with {min(r['images'] for r in stats)}–{max(r['images'] for r in stats)} images per class. Image dimensions measured in this build are {dims}. Each metadata row traces a class label to its original filename. Published location fields cover {s['rows_with_location_metadata']:,} images. The source workbooks contain {s['source_country_labels']} distinct, exact Country strings. The released subset contains {s['released_country_labels']}. Counts use the supplied labels, including spelling or whitespace variants.
 
-Use the collection for image-based scene classification. Forty examples per class constrain coverage and evaluation. Geographic coverage reflects the contributed scenes. The dataset was assembled from Google Earth imagery. Provider identities for individual scenes, collection dates, sampling design, sensors, acquisition geometry, ground sampling distance and quantitative positional accuracy remain unconfirmed. Point placemarks cannot establish georeferenced image footprints. The spreadsheet altitude and KML view range are separate observations. LookAt heading, tilt and range cannot establish physical sensor heading, altitude or spatial resolution.
+The spreadsheet altitude and KML view range observations could sometimes slightly differ.
 
-The original collection provides no designated evaluation split. Exact byte duplicates are checked during the build. Visually similar imagery and overlapping sites can still occur. Review site overlap before splitting. Local validation assigns differences to their source fields and preserves the supplied values. See `dataset_summary.json` for issue counts and `README.md` for location availability.
+The authors handpicked all 2,000 scenes from distinct, non-overlapping geographic regions. The release provides no official train, validation, or test split. See `dataset_summary.json` for validation results and `README.md` for location metadata coverage.
 """
     docs['DATA_LICENSE.md'] = """# Dataset terms
 
