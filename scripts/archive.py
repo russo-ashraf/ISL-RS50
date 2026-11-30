@@ -67,9 +67,9 @@ def packages(output,release,allowed,measured,summary):
     (git/'.gitignore').write_text('/location_field_review.csv\n*.zip\n*.zip.sha256\n/classes/*/images/\n/dist/\n/qa/\n/ISL_RS50_release_build*/\n__pycache__/\n*.py[cod]\n.DS_Store\nThumbs.db\n~$*\n',encoding='utf-8')
     with (git/'README.md').open('a',encoding='utf-8') as out:
         out.write(f"""
-## Full image download
+## Dataset Download
 
-The Google Drive download link will be added after upload. This repository contains the tables and released XLSX/KML resources. Image paths in the tables address the extracted full archive. The checksum manifest here covers this smaller package.
+Download the ISL-RS50 dataset ZIP from Google Drive and extract it. The archive contains all 2,000 original images and the released metadata. Image paths in the metadata are relative to the extracted dataset folder. Use the SHA-256 below to verify the download.
 
 | Version | Full archive | Exact bytes | SHA-256 |
 |---|---|---:|---|

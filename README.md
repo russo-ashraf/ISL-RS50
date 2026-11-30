@@ -137,9 +137,9 @@ python -B scripts/release.py validate --source SOURCE --output BUILD
 | 48 | Wastewater_Treatment_Plant | 40 | included |
 | 49 | Zoo | 40 | included |
 
-## Full image download
+## Dataset Download
 
-The Google Drive download link will be added after upload. This repository contains the tables and released XLSX/KML resources. Image paths in the tables address the extracted full archive. The checksum manifest here covers this smaller package.
+Download the ISL-RS50 dataset ZIP from Google Drive and extract it. The archive contains all 2,000 original images and the released metadata. Image paths in the metadata are relative to the extracted dataset folder. Use the SHA-256 below to verify the download.
 
 | Version | Full archive | Exact bytes | SHA-256 |
 |---|---|---:|---|
