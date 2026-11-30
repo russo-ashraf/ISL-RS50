@@ -64,7 +64,7 @@ def packages(output,release,allowed,measured,summary):
         dst=git/name
         dst.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(release/name,dst)
-    (git/'.gitignore').write_text('*.zip\n*.zip.sha256\n/classes/*/images/\n/dist/\n/qa/\n/ISL_RS50_release_build*/\n__pycache__/\n*.py[cod]\n.DS_Store\nThumbs.db\n~$*\n',encoding='utf-8')
+    (git/'.gitignore').write_text('/location_field_review.csv\n*.zip\n*.zip.sha256\n/classes/*/images/\n/dist/\n/qa/\n/ISL_RS50_release_build*/\n__pycache__/\n*.py[cod]\n.DS_Store\nThumbs.db\n~$*\n',encoding='utf-8')
     with (git/'README.md').open('a',encoding='utf-8') as out:
         out.write(f"""
 ## Full image download

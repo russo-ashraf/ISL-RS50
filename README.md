@@ -1,18 +1,24 @@
-# ISL-RS50
+# ISL-RS50 — A 4K Benchmark for Remote Sensing Scene Classification
 
-ISL-RS50 is a remote-sensing scene-classification collection. Version 1.0.0 contains 2,000 original images across 50 classes and 2,000 metadata records. Decoding found 2000 images at 3840 × 2160 pixels. Image files occupy 5,369,925,780 bytes.
+ISL-RS50 contains **2,000 Google Earth images across 50 scene classes**, with **40 images per class** at **3840 × 2160 pixels**. The dataset was designed to test whether models can distinguish visually similar scenes and recognize the same scene type across different geographic settings.
 
-**Technical status — passed.** The original KML resources have 0 recorded technical findings. See `dataset_summary.json` for the issue counts. See the publication checklist for the remaining publication steps.
+## Dataset contributions
 
-The collection was assembled from Google Earth imagery for remote-sensing scene classification research.
+- **13 additional scene classes.** Compared with the remote sensing benchmarks reviewed in the ESIF paper, ISL-RS50 expands category coverage with **Amusement Park, Cemetery, Dam, Football Field, Helipad, Landfill, Marina, Nuclear Power Plant, Power Station, Recycling Center, Solar Power Plant, Wastewater Treatment Plant, and Zoo**.
+- **Fine-grained scene distinctions.** ISL-RS50 assigns separate labels to related scenes such as **Harbor, Port, and Marina** and **Bridge, Overpass, and Viaduct**. These categories share visual features, so distinguishing them often requires recognizing how objects are arranged and how they relate to their surroundings.
+- **Geographic diversity within classes.** Images were selected from multiple countries and regions to capture differences in layout, appearance, and surrounding land cover within the same scene type. The ESIF paper reports **62 countries in the original collection**.
+- **4K imagery with balanced class sizes.** Each class contains 40 images. The 4K image dimensions preserve small visual features alongside broader scene context, while the limited number of examples per class makes it possible to study learning under limited supervision.
+- **Image-level geographic metadata.** Version 1.0.0 provides one metadata record per image, with scene class and country labels for all **2,000 images**. Precise location and viewing metadata are available for **1,959 images** and withheld for **41**.
+
+## Paper
+
+ISL-RS50 was introduced in *Frequency and Texture Aware Multi-Domain Feature Fusion for Remote Sensing Scene Classification* by Russo Ashraf and Kang-Hyun Jo. The paper describes the dataset design and evaluates CNN- and Transformer-based classifiers on ISL-RS50.
 
 ## Dataset examples
 
 ![Representative images across the 50 ISL-RS50 classes](figures/isl-rs50-samples.png)
 
-## Research paper and citation
-
-ISL-RS50 was introduced alongside the Efficient Spectral Inception Former (ESIF) architecture.
+## Citation
 
 ![ESIF architecture overview](figures/esif-architecture.png)
 
@@ -40,10 +46,10 @@ The original release scripts are available under the MIT License. The dataset wa
 - `classes/<Class>/` contains released class workbooks and class KMLs. Additional KML copies beside a class file resolve its original relative style references where possible.
 - `individual_kml/<Class>/` contains the released individual KMLs.
 - `metadata.csv` and `metadata.jsonl` contain the per-image records. `METADATA_SCHEMA.md` defines their fields and encodings.
-- `class_mapping.csv`, `class_names.txt` and `class_statistics.csv` give the labels, counts, sizes and image dimensions.
+- `class_mapping.csv` and `class_names.txt` list the labels. `class_statistics.csv` gives the dataset and class counts in one row.
 - `checksums.sha256` covers this package. From its root, run `python -B scripts/verify_checksums.py .`.
 
-The release includes 49 class workbooks, 49 class KMLs and 1,959 individual KMLs, plus 4 supporting copies. Exact scene coordinates and capture settings are withheld for 41 images. These rows retain country, source row references and available KML altitude modes or zero altitudes. The metadata includes verified facility-wide names and broad regions for 5 permanently shut-down civilian sites. The per-sample, per-field decisions are recorded in [location_field_review.csv](location_field_review.csv). The Nuclear_Power_Plant class workbook and KMLs are omitted. The released Helipad class workbook and KML omit one sample location, and its individual KML is omitted. Harbor 18 is recorded as Denmark in the released workbook and metadata. The source workbook was also corrected to Denmark. [Helsingør harbor authority information](https://mst.dk/erhverv/kyster-og-klimatilpasning/hav-og-anlaeg/vedligehold-af-havneanlaeg-sluser-daemning-og-sejlloeb/havneanlaeg)
+The release includes 49 class workbooks, 49 class KMLs and 1,959 individual KMLs, plus 4 supporting copies. Exact scene coordinates and capture settings are withheld for 41 images. These rows retain country, source row references and available KML altitude modes or zero altitudes. The metadata includes verified facility-wide names and broad regions for 5 permanently shut-down civilian sites. The Nuclear_Power_Plant class workbook and KMLs are omitted. The released Helipad class workbook and KML omit one sample location, and its individual KML is omitted. Harbor 18 is recorded as Denmark in the released workbook and metadata. The source workbook was also corrected to Denmark. [Helsingør harbor authority information](https://mst.dk/erhverv/kyster-og-klimatilpasning/hav-og-anlaeg/vedligehold-af-havneanlaeg-sluser-daemning-og-sejlloeb/havneanlaeg)
 
 Open an included class KML in a KML-compatible viewer to browse its placemarks. Individual KMLs open separately. Some styles reference external icons. Point geometry gives a location. LookAt describes a virtual viewing position relative to its target. An unresolved source style may affect the marker's appearance.
 

@@ -14,7 +14,7 @@ import openpyxl
 import defusedxml
 from inventory import ROOT, WITHHELD, dump, images, prepare, sha, table
 from assemble import assemble, csv_value, FIELDS
-from field_review import PUBLIC_NAMES, REVIEW_NAME, allowed_fields
+from field_review import PUBLIC_NAMES, allowed_fields
 from documentation import write_docs, EXAMPLE
 from archive import packages, check_zip
 from verify_checksums import files as regular_files, safe, manifest, verify
@@ -22,11 +22,17 @@ from verify_checksums import files as regular_files, safe, manifest, verify
 SCRIPTS = ['field_review.py','release_scope.py','LICENSE','release.py','inventory.py','records.py','assemble.py','documentation.py','archive.py','verify_checksums.py']
 DOCS = {'README.md','METADATA_SCHEMA.md','DATASET_CARD.md','DATA_LICENSE.md','THIRD_PARTY_NOTICES.md','CHANGELOG.md','CITATION.cff'}
 FIGURES = {'figures/isl-rs50-samples.png', 'figures/esif-architecture.png'}
-TABLES = {REVIEW_NAME,'metadata.csv','metadata.jsonl','class_names.txt','class_mapping.csv','class_statistics.csv','dataset_summary.json'}
+TABLES = {'metadata.csv','metadata.jsonl','class_names.txt','class_mapping.csv','class_statistics.csv','dataset_summary.json'}
 
 
 def text_rows(rows):
     return [{k:csv_value(v) for k,v in r.items()} for r in rows]
+
+
+def class_totals(stats):
+    counts = {row['images'] for row in stats}
+    return dict(classes=len(stats), images=sum(row['images'] for row in stats),
+                images_per_class=counts.pop() if len(counts)==1 else None)
 
 
 def write_tables(root,rows,stats):
@@ -34,7 +40,7 @@ def write_tables(root,rows,stats):
     with (root/'metadata.jsonl').open('w',encoding='utf-8',newline='\n') as out:
         for row in rows:
             out.write(json.dumps(row,ensure_ascii=False,allow_nan=False)+'\n')
-    table(root/'class_statistics.csv',text_rows(stats))
+    table(root/'class_statistics.csv',[class_totals(stats)])
     (root/'class_names.txt').write_text(''.join(r['class_name']+'\n' for r in stats),encoding='utf-8')
     table(root/'class_mapping.csv',[{k:r[k] for k in ('class_id','class_name')} for r in stats])
 
@@ -73,7 +79,7 @@ def check_tables(root,rows,stats,allowed,audit):
     if (root/'class_names.txt').read_text('utf-8').splitlines()!=[s['class_name'] for s in stats]:
         problem('class_order_mismatch','class_names.txt')
     mapping=[{k:csv_value(s[k]) for k in ('class_id','class_name')} for s in stats]
-    if read_csv('class_mapping.csv')!=mapping or read_csv('class_statistics.csv')!=text_rows(stats):
+    if read_csv('class_mapping.csv')!=mapping or read_csv('class_statistics.csv')!=text_rows([class_totals(stats)]):
         problem('class_table_mismatch','class tables')
     if len(rows)!=2000:
         problem('image_total','dataset')
@@ -150,9 +156,6 @@ def finish(source,output,classes,items,measured,build):
              {'scripts/'+n for n in SCRIPTS} | {'requirements.txt'})
     if build:
         write_tables(root,rows,stats)
-        shutil.copyfile(qa/REVIEW_NAME,root/REVIEW_NAME)
-    elif (qa/REVIEW_NAME).read_bytes() != (root/REVIEW_NAME).read_bytes():
-        raise ValueError('The per-field review differs from the staged copy')
     check_tables(root,rows,stats,allowed,audit)
     summary=summarize(items,rows,stats,countries,audit,extras)
     if build:

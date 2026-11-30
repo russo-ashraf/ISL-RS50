@@ -60,21 +60,27 @@ def write_docs(release, summary, stats, fields):
     table = '\n'.join(f"| {r['class_id']} | {r['class_name']} | {r['images']} | {'partial' if r['class_name']=='Helipad' else 'withheld' if r['location_metadata_withheld'] else 'included'} |" for r in stats)
     dims = ', '.join(f'{n} images at {d.replace("x"," × ")} pixels' for d,n in s['dimension_distribution'].items())
     docs = {}
-    docs['README.md'] = f"""# ISL-RS50
+    docs['README.md'] = f"""# ISL-RS50 — A 4K Benchmark for Remote Sensing Scene Classification
 
-ISL-RS50 is a remote-sensing scene-classification collection. Version 1.0.0 contains {s['images']:,} original images across {len(classes)} classes and {s['metadata_records']:,} metadata records. Decoding found {dims}. Image files occupy {s['image_bytes']:,} bytes.
+ISL-RS50 contains **2,000 Google Earth images across 50 scene classes**, with **40 images per class** at **3840 × 2160 pixels**. The dataset was designed to test whether models can distinguish visually similar scenes and recognize the same scene type across different geographic settings.
 
-**Technical status — {summary['validation_status']}.** The original KML resources have {summary['technical_errors']} recorded technical findings. See `dataset_summary.json` for the issue counts. See the publication checklist for the remaining publication steps.
+## Dataset contributions
 
-The collection was assembled from Google Earth imagery for remote-sensing scene classification research.
+- **13 additional scene classes.** Compared with the remote sensing benchmarks reviewed in the ESIF paper, ISL-RS50 expands category coverage with **Amusement Park, Cemetery, Dam, Football Field, Helipad, Landfill, Marina, Nuclear Power Plant, Power Station, Recycling Center, Solar Power Plant, Wastewater Treatment Plant, and Zoo**.
+- **Fine-grained scene distinctions.** ISL-RS50 assigns separate labels to related scenes such as **Harbor, Port, and Marina** and **Bridge, Overpass, and Viaduct**. These categories share visual features, so distinguishing them often requires recognizing how objects are arranged and how they relate to their surroundings.
+- **Geographic diversity within classes.** Images were selected from multiple countries and regions to capture differences in layout, appearance, and surrounding land cover within the same scene type. The ESIF paper reports **62 countries in the original collection**.
+- **4K imagery with balanced class sizes.** Each class contains 40 images. The 4K image dimensions preserve small visual features alongside broader scene context, while the limited number of examples per class makes it possible to study learning under limited supervision.
+- **Image-level geographic metadata.** Version 1.0.0 provides one metadata record per image, with scene class and country labels for all **2,000 images**. Precise location and viewing metadata are available for **1,959 images** and withheld for **41**.
+
+## Paper
+
+ISL-RS50 was introduced in *Frequency and Texture Aware Multi-Domain Feature Fusion for Remote Sensing Scene Classification* by Russo Ashraf and Kang-Hyun Jo. The paper describes the dataset design and evaluates CNN- and Transformer-based classifiers on ISL-RS50.
 
 ## Dataset examples
 
 ![Representative images across the 50 ISL-RS50 classes](figures/isl-rs50-samples.png)
 
-## Research paper and citation
-
-ISL-RS50 was introduced alongside the Efficient Spectral Inception Former (ESIF) architecture.
+## Citation
 
 ![ESIF architecture overview](figures/esif-architecture.png)
 
@@ -102,10 +108,10 @@ The original release scripts are available under the MIT License. The dataset wa
 - `classes/<Class>/` contains released class workbooks and class KMLs. Additional KML copies beside a class file resolve its original relative style references where possible.
 - `individual_kml/<Class>/` contains the released individual KMLs.
 - `metadata.csv` and `metadata.jsonl` contain the per-image records. `METADATA_SCHEMA.md` defines their fields and encodings.
-- `class_mapping.csv`, `class_names.txt` and `class_statistics.csv` give the labels, counts, sizes and image dimensions.
+- `class_mapping.csv` and `class_names.txt` list the labels. `class_statistics.csv` gives the dataset and class counts in one row.
 - `checksums.sha256` covers this package. From its root, run `python -B scripts/verify_checksums.py .`.
 
-The release includes {s['released_workbooks']} class workbooks, {s['released_class_kml']} class KMLs and {s['released_individual_kml']:,} individual KMLs, plus {s['companion_copies']} supporting copies. Exact scene coordinates and capture settings are withheld for {summary['rows_with_location_withheld']} images. These rows retain country, source row references and available KML altitude modes or zero altitudes. The metadata includes verified facility-wide names and broad regions for {summary['reviewed_public_facility_names']} permanently shut-down civilian sites. The per-sample, per-field decisions are recorded in [location_field_review.csv](location_field_review.csv). The Nuclear_Power_Plant class workbook and KMLs are omitted. The released Helipad class workbook and KML omit one sample location, and its individual KML is omitted. Harbor 18 is recorded as Denmark in the released workbook and metadata. The source workbook was also corrected to Denmark. [Helsingør harbor authority information](https://mst.dk/erhverv/kyster-og-klimatilpasning/hav-og-anlaeg/vedligehold-af-havneanlaeg-sluser-daemning-og-sejlloeb/havneanlaeg)
+The release includes {s['released_workbooks']} class workbooks, {s['released_class_kml']} class KMLs and {s['released_individual_kml']:,} individual KMLs, plus {s['companion_copies']} supporting copies. Exact scene coordinates and capture settings are withheld for {summary['rows_with_location_withheld']} images. These rows retain country, source row references and available KML altitude modes or zero altitudes. The metadata includes verified facility-wide names and broad regions for {summary['reviewed_public_facility_names']} permanently shut-down civilian sites. The Nuclear_Power_Plant class workbook and KMLs are omitted. The released Helipad class workbook and KML omit one sample location, and its individual KML is omitted. Harbor 18 is recorded as Denmark in the released workbook and metadata. The source workbook was also corrected to Denmark. [Helsingør harbor authority information](https://mst.dk/erhverv/kyster-og-klimatilpasning/hav-og-anlaeg/vedligehold-af-havneanlaeg-sluser-daemning-og-sejlloeb/havneanlaeg)
 
 Open an included class KML in a KML-compatible viewer to browse its placemarks. Individual KMLs open separately. Some styles reference external icons. Point geometry gives a location. LookAt describes a virtual viewing position relative to its target. An unresolved source style may affect the marker's appearance.
 
@@ -143,7 +149,7 @@ python -B scripts/release.py validate --source SOURCE --output BUILD
         typ,desc=DESCRIPTIONS[field]
         lines.append(f'| `{field}` | {typ} | {desc} |')
     lines.extend(['','A missing altitude ordinate or mode stays null. For Point and LookAt, the KML default altitude mode is clampToGround. Camera coordinates, when present, describe the virtual eye and are never substituted for Point coordinates. LookAt range measures viewing distance in metres. Heading and tilt describe the virtual view. [KML reference](https://developers.google.com/kml/documentation/kmlreference#lookat)',
-        '', 'Coordinates are compared componentwise at 0.000001° absolute tolerance. Decimal precision describes recorded values. Positional accuracy and image footprints are unknown. Headings use shortest angular differences with the same numerical tolerance in degrees. The two range-minus-reported-altitude differences are evaluated independently at 0.000001 m to exclude numerical noise. The local QA report retains signed differences. The location_field_review.csv ledger lists field disposition for the 41 reviewed samples. withheld means a source value was intentionally omitted. missing_in_source means the source supplies no value. not_added means the release adds no supplemental value. released means the value appears in the metadata. Coordinates and capture settings remain omitted for reviewed entries. Source row and sheet references describe the original workbook, including when the original is omitted. Filtered Helipad workbook rows preserve original row numbering.'])
+        '', 'Coordinates are compared componentwise at 0.000001° absolute tolerance. Decimal precision describes recorded values. Positional accuracy and image footprints are unknown. Headings use shortest angular differences with the same numerical tolerance in degrees. The two range-minus-reported-altitude differences are evaluated independently at 0.000001 m to exclude numerical noise. The local QA report retains signed differences. A null value may indicate a missing source value or a publication omission. For rows flagged as withheld, exact coordinates, site names where restricted, and capture settings are omitted. An explicit Point altitude mode is blank when the source KML supplies only the default. Source row and sheet references describe the original workbook, including when the original is omitted. Filtered Helipad workbook rows preserve original row numbering.'])
     docs['METADATA_SCHEMA.md']='\n'.join(lines)+'\n'
     docs['DATASET_CARD.md']=f"""# ISL-RS50 dataset card
 

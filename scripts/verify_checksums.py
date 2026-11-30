@@ -16,6 +16,8 @@ def safe(name):
 def files(root):
     out = []
     for p in root.rglob('*'):
+        if p.relative_to(root).parts[0] == '.git':
+            continue
         if p.is_symlink():
             raise ValueError('Unexpected symlink: ' + str(p))
         if p.is_file():
